@@ -10,7 +10,7 @@ namespace Ecommerc.Controllers
         {
             return View();
         }
-
+         // [NonAction ]
         public IActionResult Privacy()
         {
             return View();

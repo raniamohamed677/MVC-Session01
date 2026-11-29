@@ -5,6 +5,26 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Helllo 01");
+    await next( context);
+    Console.WriteLine("Bye 01");
+});
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Helllo 02");
+    await next(context);
+    Console.WriteLine("Bye 02");
+});
+app.Run();
+
+
+app.UseMiddleware<Ecommerc.CustomMiddleWare.RequestTimingMiddleWare>();
+
+
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
